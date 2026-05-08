@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>H5P Input Save Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 24px;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .box {
+      max-width: 560px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 12px;
+      margin-right: 8px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .danger {
+      background: #dc2626;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 12px;
+      background: #eef2ff;
+      border-radius: 10px;
+      min-height: 24px;
+    }
+
+    .note {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>H5P Input Save Test</h2>
+
+    <p>Nhập nội dung bên dưới để test xem dữ liệu có tự lưu không.</p>
+
+    <textarea id="answer" placeholder="Type student answer here..."></textarea>
+
+    <br />
+
+    <button onclick="submitAnswer()">Submit Only</button>
+    <button onclick="saveToBrowser()">Save to Browser</button>
+    <button class="danger" onclick="clearSavedData()">Clear Saved Data</button>
+
+    <div class="result" id="result">
+      Chưa có dữ liệu.
+    </div>
+
+    <div class="note">
+      <strong>Submit Only:</strong> không lưu thật. Reload là mất.<br />
+      <strong>Save to Browser:</strong> chỉ lưu bằng localStorage trên đúng browser này.
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "h5p_test_student_answer";
+
+    window.onload = function () {
+      const savedValue = localStorage.getItem(STORAGE_KEY);
+
+      if (savedValue) {
+        document.getElementById("answer").value = savedValue;
+        document.getElementById("result").innerText =
+          "Loaded saved browser data: " + savedValue;
+      }
+    };
+
+    function submitAnswer() {
+      const value = document.getElementById("answer").value;
+
+      document.getElementById("result").innerText =
+        "Submitted only, not saved: " + value;
+
+      console.log("Submitted only:", value);
+    }
+
+    function saveToBrowser() {
+      const value = document.getElementById("answer").value;
+
+      localStorage.setItem(STORAGE_KEY, value);
+
+      document.getElementById("result").innerText =
+        "Saved to browser localStorage: " + value;
+
+      console.log("Saved to localStorage:", value);
+    }
+
+    function clearSavedData() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById("answer").value = "";
+      document.getElementById("result").innerText = "Saved browser data cleared.";
+    }
+  </script>
+</body>
+</html>
